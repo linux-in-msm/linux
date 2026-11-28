@@ -54,6 +54,17 @@ config AK09911
 	help
 	  Deprecated: AK09911 is now supported by AK8975 driver.
 
+config AK09970
+	tristate "Asahi Kasei AK09970 3-Axis Magnetometer"
+	depends on I2C
+	select REGMAP_I2C
+	help
+	  Say yes here to build support for the Asahi Kasei AK09970 3-axis
+	  magnetic sensor.
+
+	  To compile this driver as a module, choose M here: the module
+	  will be called ak09970.
+
 config ALS31300
 	tristate "Allegro MicroSystems ALS31300 3-D Linear Hall Effect Sensor"
 	depends on I2C
