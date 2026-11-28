@@ -751,7 +751,7 @@
 		reg = <0>;
 		status = "okay";
 
-		VDDIO-supply = <&vreg_l14a_1p88>;
+		vddio-supply = <&vreg_l14a_1p88>;
 		vcie-supply = <&disp_vci_vreg>;
 		vci-supply = <&vreg_l13a_2p7>;
 		reset-gpios = <&tlmm 6 GPIO_ACTIVE_LOW>;
