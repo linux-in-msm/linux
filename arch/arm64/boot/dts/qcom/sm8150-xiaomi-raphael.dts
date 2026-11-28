@@ -855,6 +855,11 @@
 	firmware-name = "qcom/sm8150/xiaomi/raphael/slpi.mbn";
 };
 
+&ipa {
+	status = "okay";
+	firmware-name = "qcom/sm8150/xiaomi/raphael/ipa_fws.mbn";
+};
+
 &tlmm {
 	/* gpios 0..3 are NFC spi, gpios 126..129 are FP spi */
 	gpio-reserved-ranges = <0 4>, <126 4>;
