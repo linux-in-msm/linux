@@ -589,7 +589,7 @@
 
 &sound {
 	compatible = "qcom,sm8150-sndcard";
-	model = "Xiaomi Redmi K20 Pro";
+	model = "Xiaomi Redmi K20 Pro/Premium Edition";
 
 	pinctrl-names = "default";
 	pinctrl-0 = <&qua_mi2s_active>;
