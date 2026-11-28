@@ -492,6 +492,22 @@
 	};
 };
 
+&i2c4 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	magnetometer@c {
+		compatible = "akm,ak09970";
+		reg = <0x0c>;
+
+		vdd-supply = <&vreg_l8c_1p8>;
+		reset-gpios = <&tlmm 11 GPIO_ACTIVE_LOW>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&akm_reset_default>;
+	};
+};
+
 /*
  * Audio.
  *
@@ -1106,5 +1122,14 @@
 		max-speed = <3200000>;
 		firmware-name = "crnv21.bin", "crbtfw21.tlv";
 	};
+	};
+};
+
+&tlmm {
+	akm_reset_default: akm-reset-default-state {
+		pins = "gpio11";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
 	};
 };
