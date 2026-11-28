@@ -36,7 +36,7 @@
 /delete-node/ &cdsp_mem;    /* same size, shifted higher */
 
 / {
-	model = "Xiaomi Mi 9T Pro";
+	model = "Xiaomi Redmi K20 Pro/Premium Edition";
 	compatible = "xiaomi,raphael", "qcom,sm8150";
 	qcom,msm-id = <339 0x20000>; /* SM8150 v2 */
 	qcom,board-id = <40 0>;
