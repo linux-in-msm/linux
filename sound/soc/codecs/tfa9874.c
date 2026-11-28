@@ -338,11 +338,19 @@ static int tfa9874_i2c_probe(struct i2c_client *i2c)
 		goto err_disable_supply;
 	}
 
+	/*
+	 * An unknown revision must not take the sound card down with it: the
+	 * earpiece, headphones and microphones hang off the WCD9340 and are
+	 * unrelated to this amplifier.  Leave the device in power-down and
+	 * keep going, so only the loudspeaker stays silent.
+	 */
 	rev = tfa9874_match_rev(val);
 	if (!rev) {
-		dev_err(dev, "unsupported revision %#06x\n", val);
-		ret = -ENODEV;
-		goto err_disable_supply;
+		dev_warn(dev, "unsupported revision %#06x, leaving the amplifier powered down\n",
+			 val);
+		regcache_cache_bypass(tfa9874->regmap, false);
+		return devm_snd_soc_register_component(dev, &tfa9874_component,
+						       &tfa9874_dai, 1);
 	}
 
 	ret = regmap_write(tfa9874->regmap, TFA9874_SYS_CTRL,
