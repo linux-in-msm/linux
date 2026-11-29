@@ -167,8 +167,8 @@ static const struct drm_display_mode ss_ea8076_global_mode = {
 	.htotal = 1080 + 64 + 20 + 64,
 	.vdisplay = 2340,
 	.vsync_start = 2340 + 64,
-	.vsync_end = 2340 + 64 + 20,
-	.vtotal = 2340 + 64 + 20 + 64,
+	.vsync_end = 2340 + 64 + 27,
+	.vtotal = 2340 + 64 + 27 + 64,
 	.width_mm = 68,
 	.height_mm = 147,
 };
