@@ -14,13 +14,13 @@
   1.88V 供电从未被获取）。
 - 修复：此前 DTS 已启用 mdss/dsi/phy 与 panel，但树内没有对应面板驱动，
   DPU/DSI 接管 bootloader 已点亮的显示流水线后会导致花屏。
-- 时序与厂商对齐：垂直脉冲 27 → 20 行，帧长 2488 行，像素时钟 183.3 MHz
+- 时序与厂商对齐：垂直脉冲 27 行，帧长 2495 行，像素时钟 183.3 MHz
   （与面板 1.1 GHz 字节时钟一致）。
 - 面板本身是命令模式，驱动默认仍走 video burst；板级 DTS 的 panel 节点加
   `qcom,cmd-mode;` 即可切到厂商的命令模式。
 - 驱动位置：`drivers/gpu/drm/panel/panel-ss-ea8076-global.c`（Kconfig：
   `CONFIG_DRM_PANEL_SS_EA8076_GLOBAL`）。
-- 提交：`fc7608f4e`、`493e31473`
+- 提交：`fc7608f4e`、`493e31473`、`0862c073e`
 
 ### 基带：modem 与 IPAv4.1 数据通路
 
