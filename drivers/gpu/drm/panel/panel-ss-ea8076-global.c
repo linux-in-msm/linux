@@ -160,15 +160,15 @@ static int ss_ea8076_global_unprepare(struct drm_panel *panel)
 }
 
 static const struct drm_display_mode ss_ea8076_global_mode = {
-	.clock = (1080 + 64 + 20 + 64) * (2340 + 64 + 27 + 64) * 60 / 1000,
+	.clock = (1080 + 64 + 20 + 64) * (2340 + 64 + 20 + 64) * 60 / 1000,
 	.hdisplay = 1080,
 	.hsync_start = 1080 + 64,
 	.hsync_end = 1080 + 64 + 20,
 	.htotal = 1080 + 64 + 20 + 64,
 	.vdisplay = 2340,
 	.vsync_start = 2340 + 64,
-	.vsync_end = 2340 + 64 + 27,
-	.vtotal = 2340 + 64 + 27 + 64,
+	.vsync_end = 2340 + 64 + 20,
+	.vtotal = 2340 + 64 + 20 + 64,
 	.width_mm = 68,
 	.height_mm = 147,
 };
@@ -281,8 +281,18 @@ static int ss_ea8076_global_probe(struct mipi_dsi_device *dsi)
 
 	dsi->lanes = 4;
 	dsi->format = MIPI_DSI_FMT_RGB888;
-	dsi->mode_flags = MIPI_DSI_MODE_VIDEO_BURST |
-			  MIPI_DSI_CLOCK_NON_CONTINUOUS | MIPI_DSI_MODE_LPM;
+	/*
+	 * The panel is a command mode panel, but it also accepts a continuous
+	 * video stream.  Keep the video burst mode used so far as the default
+	 * and let the DT ask for the vendor's command mode with qcom,cmd-mode.
+	 */
+	if (of_property_read_bool(dev->of_node, "qcom,cmd-mode"))
+		dsi->mode_flags = MIPI_DSI_CLOCK_NON_CONTINUOUS |
+				  MIPI_DSI_MODE_LPM;
+	else
+		dsi->mode_flags = MIPI_DSI_MODE_VIDEO_BURST |
+				  MIPI_DSI_CLOCK_NON_CONTINUOUS |
+				  MIPI_DSI_MODE_LPM;
 
 	ctx->panel.prepare_prev_first = true;
 
