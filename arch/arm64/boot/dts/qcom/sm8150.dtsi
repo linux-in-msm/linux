@@ -2277,6 +2277,10 @@
 				qcom,remote-pid = <3>;
 				mboxes = <&apss_shared 24>;
 
+				qrtr-requests {
+					qcom,glink-channels = "IPCRTR";
+				};
+
 				fastrpc {
 					compatible = "qcom,fastrpc";
 					qcom,glink-channels = "fastrpcglink-apps-dsp";

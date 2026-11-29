@@ -867,7 +867,7 @@
 };
 
 &remoteproc_slpi {
-	status = "disabled";
+	status = "okay";
 	firmware-name = "qcom/sm8150/xiaomi/raphael/slpi.mbn";
 };
 

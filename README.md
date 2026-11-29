@@ -58,6 +58,21 @@
 - 驱动位置：`drivers/iio/magnetometer/ak09970.c`（Kconfig：`CONFIG_AK09970`）。
 - 提交：`416d83f51`、`bec0ed758`
 
+### 传感器：SLPI（加速度计 / 陀螺仪 / 光感 / 距离）
+
+- 这几颗传感器挂在 SLPI（传感器低功耗岛）上，AP 侧没有任何 I2C/SPI 节点，厂商
+  `raphael_defconfig` 也是 `CONFIG_SENSORS_SSC=y`、`CONFIG_BMI160_*` 明确关闭，
+  因此内核侧只能把 SLPI 拉起来，数据要走 SSC。
+- 打开 `&remoteproc_slpi`（`qcom,sm8150-slpi-pas`，`QCOM_Q6V5_PAS` 内建支持），
+  固件路径 `qcom/sm8150/xiaomi/raphael/slpi.mbn`。
+- SLPI 的 glink-edge 补上 `IPCRTR` 通道——SSC 的传感器服务通过 QRTR 暴露，
+  缺这条通道用户态根本发现不了 SLPI 节点。
+- 位置：`arch/arm64/boot/dts/qcom/sm8150.dtsi`（glink 通道）、
+  `arch/arm64/boot/dts/qcom/sm8150-xiaomi-raphael.dts`（`&remoteproc_slpi`）。
+- 仍需设备侧准备：由 `slpi.mdt` + `slpi.b*` 生成 `slpi.mbn`（`pil-squasher`），
+  并放置 SSC 的 registry（`slpi*.jsn`）；用户态用 libssc（QRTR）读取，
+  再交给 iio-sensor-proxy 做自动旋转。缺任何一项，内核侧只能看到 SLPI 启动成功。
+
 ### 相机：sensor 参数提取与 IMX586 驱动
 
 - 新增解析器 `tools/camera/raphael/camsensor_v131.py`，用于解码 Android 10 的
@@ -89,6 +104,7 @@
 | modem / QRTR | `arch/arm64/boot/dts/qcom/sm8150.dtsi`（glink `IPCRTR`）、板级 DTS `&ipa` | `92dc49caa` |
 | WiFi / BT 供电与固件 | 仅设备树：`arch/arm64/boot/dts/qcom/sm8150-xiaomi-raphael.dts` | `0d3645e32` |
 | AK09970 磁力计 | `drivers/iio/magnetometer/ak09970.c` | `416d83f51`、`bec0ed758` |
+| SLPI / SSC（IMU、光感、距离） | `arch/arm64/boot/dts/qcom/sm8150.dtsi`、板级 DTS 的 `&remoteproc_slpi` | 本次提交 |
 | 相机模块解析器与数据 | `tools/camera/raphael/`（`camsensor_v131.py`、`SUMMARY.md`、`*.txt`、`*.tab`） | `19cb00023` |
 | IMX586 传感器 | `drivers/media/i2c/imx586.c` | `7b7cc76d1` |
 | 机型更名 | 板级 DTS 根节点与 `&sound` 的 `model` | `cc863e118`、`b8ce9738a` |
